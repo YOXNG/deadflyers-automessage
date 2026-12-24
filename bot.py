@@ -1,8 +1,10 @@
 
+
 import json
 import os
 import random
 import urllib.request
+import html
 
 TOKEN = os.environ["BOT_TOKEN"]
 CHANNEL = "@deadflyers"
@@ -29,7 +31,8 @@ url = f"https://api.telegram.org/bot{TOKEN}/sendMessage"
 
 data = json.dumps({
     "chat_id": CHANNEL,
-    "text": message
+    "text": f"<b>{html.escape(message)}</b>",
+    "parse_mode": "HTML"
 }).encode("utf-8")
 
 request = urllib.request.Request(
@@ -49,4 +52,4 @@ used.append(chosen)
 with open(state_file, "w", encoding="utf-8") as file:
     json.dump(used, file)
 
-print("Post published and saved successfully!")
+print("Bold post published and saved successfully!")
