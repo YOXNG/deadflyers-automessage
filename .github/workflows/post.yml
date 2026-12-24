@@ -1,0 +1,27 @@
+
+name: Dead Flyers Auto Post
+
+on:
+  schedule:
+    - cron: "30 23 * * *"
+    - cron: "30 7 * * *"
+    - cron: "0 15 * * *"
+    - cron: "30 19 * * *"
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Publish Telegram post
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+        run: python bot.py
