@@ -10,7 +10,20 @@ CHANNEL = "@deadflyers"
 with open("posts.json", "r", encoding="utf-8") as file:
     posts = json.load(file)
 
-message = random.choice(posts)
+state_file = "state.json"
+
+with open(state_file, "r", encoding="utf-8") as file:
+    used = json.load(file)
+
+if not posts:
+    raise Exception("No posts found!")
+
+if len(used) >= len(posts):
+    used = []
+
+available = [i for i in range(len(posts)) if i not in used]
+chosen = random.choice(available)
+message = posts[chosen]
 
 url = f"https://api.telegram.org/bot{TOKEN}/sendMessage"
 
@@ -31,4 +44,9 @@ with urllib.request.urlopen(request) as response:
 if not result.get("ok"):
     raise Exception(result)
 
-print("Post published successfully!")
+used.append(chosen)
+
+with open(state_file, "w", encoding="utf-8") as file:
+    json.dump(used, file)
+
+print("Post published and saved successfully!")
