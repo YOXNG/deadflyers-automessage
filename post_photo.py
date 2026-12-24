@@ -47,7 +47,8 @@ def add_field(name, value):
     parts.append(b"\r\n")
 
 add_field("chat_id", CHANNEL)
-add_field("caption", "🪽🩶")
+add_field("caption", '🩶🪽\n<a href="https://t.me/DeadFlyers"><b>Dead</b></a>')
+add_field("parse_mode", "HTML")
 
 mime = mimetypes.guess_type(path)[0] or "application/octet-stream"
 
