@@ -1,10 +1,11 @@
 
 
+
 name: Dead Flyers Daily Photo
 
 on:
   schedule:
-  - cron: "58 20 * * *"
+    - cron: "30 20 * * *"
   workflow_dispatch:
 
 permissions:
@@ -16,10 +17,10 @@ jobs:
 
     steps:
       - name: Get repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
